@@ -1,6 +1,6 @@
 cask "heyma" do
-  version "0.5.1"
-  sha256 "9624a7f60dd17f6535a13c61ca46c2a8df7a55a49aedba2f261ec91f65d92b03"
+  version "0.6.0"
+  sha256 "50407c1db584565c4ef5937c0d5f9aebba3c0d812654c7dd2abe7ad440557b6a"
 
   url "https://github.com/delorenj/vinyl-client-releases/releases/download/heyma-v#{version}/HeyMa-#{version}-macos-universal.zip"
   name "HeyMa"
@@ -25,7 +25,15 @@ cask "heyma" do
 
   app "HeyMa.app"
 
-  uninstall quit: "sh.delo.heyma"
+  # HeyMa hosts the Vinyl client/server LaunchAgents (HeyMa --host). Hand them back
+  # to their bare programs before the bundle goes, so no agent points at a deleted
+  # binary. An upgrade releases too; reopening HeyMa re-adopts within seconds.
+  uninstall early_script: {
+              executable:   "#{appdir}/HeyMa.app/Contents/MacOS/HeyMa",
+              args:         ["--release-helpers"],
+              must_succeed: false,
+            },
+            quit:         "sh.delo.heyma"
 
   # The app's own "open at login" agent lives here; the Vinyl client's
   # sh.delo.vinyl.client agent belongs to the client install and is left alone.
@@ -35,8 +43,12 @@ cask "heyma" do
   ]
 
   caveats <<~EOS
-    HeyMa is the UI only. It drives an installed Vinyl client, which owns the
-    microphone and text injection. If this Mac has no client yet:
+    HeyMa drives an installed Vinyl client, which owns the microphone and text
+    injection. HeyMa also hosts the client's (and a local server's) LaunchAgent,
+    so macOS asks for Microphone, Accessibility and System Events in HeyMa's
+    name and the grants survive Python upgrades. Opt out with:
+      defaults write sh.delo.heyma hostHelpers -bool false
+    If this Mac has no client yet:
       brew install delorenj/tap/vinyl-client
     then follow that formula's caveats to pair it and start its service.
 

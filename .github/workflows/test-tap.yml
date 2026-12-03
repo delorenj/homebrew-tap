@@ -100,6 +100,16 @@ jobs:
           printf '%s\n' "$details" | grep -q 'flags=0x[0-9a-f]*(.*runtime'
           xcrun stapler validate "$app"
           spctl -a -vvv -t exec "$app"
+          # 0.6.0+: HeyMa hosts the Vinyl helpers, so a hardened build needs both.
+          ents="$(codesign -d --entitlements - "$app" 2>/dev/null)"
+          printf '%s\n' "$ents" | grep -q com.apple.security.device.audio-input
+          printf '%s\n' "$ents" | grep -q com.apple.security.automation.apple-events
+      - name: Helper host smoke test
+        run: |
+          rc=0
+          /Applications/HeyMa.app/Contents/MacOS/HeyMa --host ci.test -- /bin/sh -c 'exit 7' || rc=$?
+          test "$rc" = 7
+          /Applications/HeyMa.app/Contents/MacOS/HeyMa --release-helpers
       - name: Launch smoke test (no client installed)
         run: |
           /Applications/HeyMa.app/Contents/MacOS/HeyMa --background &
