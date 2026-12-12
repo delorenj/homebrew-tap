@@ -12,11 +12,12 @@ class EarshotListener < Formula
   def install
     # Homebrew strips the archive's single root, so arm64/ and x86_64/ sit directly under buildpath.
     arch = Hardware::CPU.arm? ? "arm64" : "x86_64"
-    wheels = Dir["#{buildpath}/#{arch}/*.whl"].sort
+    wheels = Dir["#{buildpath}/#{arch}/*.whl"]
     odie "release archive has no #{arch} wheels" if wheels.empty?
-    odie "release archive is missing the listener wheel" if wheels.none? { |w| File.basename(w).start_with?("earshot_linux-") }
+    listener = wheels.any? { |w| File.basename(w).start_with?("earshot_linux-") }
+    odie "release archive is missing the listener wheel" unless listener
 
-    python = Formula["python@3.13"].opt_bin/"python3.13"
+    python = formula_opt_bin("python@3.13")/"python3.13"
     system python, "-m", "venv", libexec/"venv"
     system libexec/"venv/bin/python", "-m", "pip", "install", "--no-index", "--no-deps", *wheels
     bin.install_symlink libexec/"venv/bin/earshot-listener"
