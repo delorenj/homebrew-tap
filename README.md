@@ -12,6 +12,7 @@ brew tap delorenj/tap
 | Vinyl macOS server, a Mac that runs its own dictation server (formula) | `brew install delorenj/tap/vinyl-server` |
 | HeyMa menu-bar app (cask) | `brew install --cask delorenj/tap/heyma` |
 | Earshot listener: plays an assistant's voice notes on this Mac (formula) | `brew install delorenj/tap/earshot-listener` |
+| Voxxy CLI: speak with a Voxxy text-to-speech server (formula) | `brew install delorenj/tap/voxxy` |
 
 Vinyl is a local microphone and text-injection client for a paired Vinyl
 recognition server. Configure its server and pairing token before starting it:
@@ -78,3 +79,16 @@ brew services start earshot-listener
 
 The read-only channel key lives in the login Keychain, never in a file. Notes older than 30 minutes are skipped.
 Leave with `brew services stop earshot-listener && earshot-listener disconnect --local-only`.
+
+### Voxxy CLI
+
+`voxxy` speaks text in a Voxxy server's voices. Join with the single-use link the server's operator sent you:
+
+```sh
+brew install delorenj/tap/voxxy
+voxxy join 'https://HOST/join#CODE'
+voxxy speak "hello"
+```
+
+The key lives in the login Keychain (item `voxxy`); `~/.config/voxxy/config.toml` holds only a reference to it.
+Release archives: `delorenj/voxxy-cli-releases`.
