@@ -45,6 +45,12 @@ jobs:
               esac
             fi
           done
+      - name: Unlink the runner image's openssl@1.1 on Intel
+        if: matrix.runner == 'macos-15-intel'
+        run: |
+          # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
+          # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
       - name: Install and test Vinyl client
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
@@ -155,6 +161,12 @@ jobs:
               esac
             fi
           done
+      - name: Unlink the runner image's openssl@1.1 on Intel
+        if: matrix.runner == 'macos-15-intel'
+        run: |
+          # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
+          # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
       - name: Tap this checkout
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
@@ -277,6 +289,12 @@ jobs:
               esac
             fi
           done
+      - name: Unlink the runner image's openssl@1.1 on Intel
+        if: matrix.runner == 'macos-15-intel'
+        run: |
+          # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
+          # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
       - name: Tap this checkout
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
@@ -358,6 +376,12 @@ jobs:
               esac
             fi
           done
+      - name: Unlink the runner image's openssl@1.1 on Intel
+        if: matrix.runner == 'macos-15-intel'
+        run: |
+          # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
+          # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
       - name: Tap this checkout
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
