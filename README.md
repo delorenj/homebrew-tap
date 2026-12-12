@@ -11,6 +11,7 @@ brew tap delorenj/tap
 | Vinyl macOS thin client (formula) | `brew install delorenj/tap/vinyl-client` |
 | Vinyl macOS server, a Mac that runs its own dictation server (formula) | `brew install delorenj/tap/vinyl-server` |
 | HeyMa menu-bar app (cask) | `brew install --cask delorenj/tap/heyma` |
+| Earshot listener: plays an assistant's voice notes on this Mac (formula) | `brew install delorenj/tap/earshot-listener` |
 
 Vinyl is a local microphone and text-injection client for a paired Vinyl
 recognition server. Configure its server and pairing token before starting it:
@@ -63,3 +64,17 @@ The app is signed with a Developer ID (team YJ7W7Z36FP), hardened runtime,
 notarized and stapled, so Gatekeeper accepts it with the download quarantine
 left in place. Its releases are the `heyma-v<ver>` tags of
 `delorenj/vinyl-client-releases`.
+
+### Earshot listener
+
+`earshot-listener` plays an assistant's voice notes out loud on this Mac. Join with the single-use link the
+assistant's operator sent you, then start the service (label `io.automaticai.earshot.listener`):
+
+```sh
+brew install delorenj/tap/earshot-listener
+earshot-listener join 'https://HOST/device#CODE'
+brew services start earshot-listener
+```
+
+The read-only channel key lives in the login Keychain, never in a file. Notes older than 30 minutes are skipped.
+Leave with `brew services stop earshot-listener && earshot-listener disconnect --local-only`.
