@@ -2,7 +2,6 @@ class EarshotListener < Formula
   desc "Plays an assistant's voice notes on this Mac from a private Earshot channel"
   homepage "https://github.com/delorenj/earshot-desktop-releases"
   url "https://github.com/delorenj/earshot-desktop-releases/releases/download/v0.2.1/earshot-listener_0.2.1_macos.tar.gz"
-  version "0.2.1"
   sha256 "bd7c8083afebb541074ffa684ac79497beb142415548b01510c379e5746a453e"
 
   depends_on "ffmpeg"
