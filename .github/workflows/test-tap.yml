@@ -319,7 +319,14 @@ jobs:
           brew style delorenj/tap/earshot-listener
           env -u HOMEBREW_NO_INSTALL_FROM_API brew audit --strict --online delorenj/tap/earshot-listener
       - name: Install
-        run: env -u HOMEBREW_NO_INSTALL_FROM_API brew install --build-from-source delorenj/tap/earshot-listener
+        run: |
+          if env -u HOMEBREW_NO_INSTALL_FROM_API brew install --build-from-source delorenj/tap/earshot-listener; then exit 0; fi
+          # Tier 3 Intel builds ffmpeg's whole chain from source, and python@3.15's own build leaves python.org-style
+          # links in /usr/local/bin that then block its `brew link`. Everything is installed by then; link over them
+          # on Intel only, and let the steps below prove the listener works.
+          [ "${{ matrix.runner }}" = macos-15-intel ] || exit 1
+          brew link --overwrite python@3.15
+          brew list --formula delorenj/tap/earshot-listener
       - name: Test
         run: brew test --verbose delorenj/tap/earshot-listener
       - name: Keychain round trip and playback pipeline
