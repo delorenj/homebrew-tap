@@ -50,7 +50,10 @@ jobs:
         run: |
           # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
           # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          # `brew unlink` removes nothing (the image's links are not in the keg's record), so delete those links directly.
           if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
+          find /usr/local/bin /usr/local/include /usr/local/lib /usr/local/share /usr/local/etc -maxdepth 4 -type l \
+            -lname '*openssl@1.1*' -print -delete 2>/dev/null || true
       - name: Install and test Vinyl client
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
@@ -166,7 +169,10 @@ jobs:
         run: |
           # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
           # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          # `brew unlink` removes nothing (the image's links are not in the keg's record), so delete those links directly.
           if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
+          find /usr/local/bin /usr/local/include /usr/local/lib /usr/local/share /usr/local/etc -maxdepth 4 -type l \
+            -lname '*openssl@1.1*' -print -delete 2>/dev/null || true
       - name: Tap this checkout
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
@@ -294,7 +300,10 @@ jobs:
         run: |
           # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
           # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          # `brew unlink` removes nothing (the image's links are not in the keg's record), so delete those links directly.
           if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
+          find /usr/local/bin /usr/local/include /usr/local/lib /usr/local/share /usr/local/etc -maxdepth 4 -type l \
+            -lname '*openssl@1.1*' -print -delete 2>/dev/null || true
       - name: Tap this checkout
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
@@ -381,7 +390,10 @@ jobs:
         run: |
           # The image links openssl@1.1 into /usr/local/bin, so a python@3.13 install that rebuilds openssl@3
           # fails its `brew link` step. Unlink it; nothing here uses 1.1.
+          # `brew unlink` removes nothing (the image's links are not in the keg's record), so delete those links directly.
           if brew list --formula openssl@1.1 >/dev/null 2>&1; then brew unlink openssl@1.1; fi
+          find /usr/local/bin /usr/local/include /usr/local/lib /usr/local/share /usr/local/etc -maxdepth 4 -type l \
+            -lname '*openssl@1.1*' -print -delete 2>/dev/null || true
       - name: Tap this checkout
         run: |
           brew tap delorenj/tap "$GITHUB_WORKSPACE"
