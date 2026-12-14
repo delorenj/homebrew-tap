@@ -1,6 +1,6 @@
 cask "heyma" do
-  version "0.6.0"
-  sha256 "50407c1db584565c4ef5937c0d5f9aebba3c0d812654c7dd2abe7ad440557b6a"
+  version "0.6.1"
+  sha256 "47db6e8f61e371e3383b131f2bdd86c18cd17ff3ccc9894a86cb33cef6dec92c"
 
   url "https://github.com/delorenj/vinyl-client-releases/releases/download/heyma-v#{version}/HeyMa-#{version}-macos-universal.zip"
   name "HeyMa"
