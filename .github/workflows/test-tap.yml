@@ -328,7 +328,11 @@ jobs:
           brew link --overwrite python@3.15
           brew list --formula delorenj/tap/earshot-listener
       - name: Test
-        run: brew test --verbose delorenj/tap/earshot-listener
+        run: |
+          # Same formula source as Install (the API). With the API off, brew test clones homebrew-core at
+          # its newest commit, which can be ahead of the API bottles Install just used, and then refuses
+          # with "outdated test dependencies" (ffmpeg, x265, ...) on a correct install.
+          env -u HOMEBREW_NO_INSTALL_FROM_API brew test --verbose delorenj/tap/earshot-listener
       - name: Keychain round trip and playback pipeline
         run: |
           prefix="$(brew --prefix delorenj/tap/earshot-listener)"
@@ -420,7 +424,11 @@ jobs:
       - name: Install
         run: env -u HOMEBREW_NO_INSTALL_FROM_API brew install --build-from-source delorenj/tap/voxxy
       - name: Test
-        run: brew test --verbose delorenj/tap/voxxy
+        run: |
+          # Same formula source as Install (the API). With the API off, brew test clones homebrew-core at
+          # its newest commit, which can be ahead of the API bottles Install just used, and then refuses
+          # with "outdated test dependencies" (ffmpeg, x265, ...) on a correct install.
+          env -u HOMEBREW_NO_INSTALL_FROM_API brew test --verbose delorenj/tap/voxxy
       - name: Join stores the key in the login Keychain
         run: |
           prefix="$(brew --prefix delorenj/tap/voxxy)"
